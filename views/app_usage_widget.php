@@ -20,8 +20,11 @@ $(document).on('appUpdate', function(e, lang) {
         box.empty();
         if(data.length){
             $.each(data, function(i,d){
-                var badge = '<span class="badge pull-right">'+d.count+'</span>';
-                box.append('<a href="'+appUrl+'/show/listing/appusage/appusage/#'+d.app_name+'" class="list-group-item">'+d.app_name+badge+'</a>')
+                var badge = $('<span class="badge pull-right">').text(d.count);
+                box.append($('<a class="list-group-item">')
+                    .attr('href', appUrl+'/show/listing/appusage/appusage/#'+d.app_name)
+                    .text(d.app_name)
+                    .append(badge))
             });
         } else{
             box.append('<span class="list-group-item">'+i18n.t('no_data')+'</span>');
