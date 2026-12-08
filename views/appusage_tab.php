@@ -16,13 +16,13 @@
   <?php foreach($appusageitemobj->retrieveMany('serial_number=?', array($serial_number)) as $item): ?>
   <?php $name_url=url('module/inventory/items/'. rawurlencode($item->app_name)); ?>
     <tr>
-      <td><a href='<?php echo $name_url; ?>'><?php echo $item->app_name; ?></a></td>
-      <td><?php echo str_replace(array('quit','launch','activate'), array('Quit','Launch','Activation'), $item->event); ?></td>
-      <td><?php echo $item->last_time; ?></td>
-      <td><?php echo $item->number_times; ?></td>
-      <td><?php echo $item->app_version; ?></td>
-      <td><?php echo $item->app_path; ?></td>
-      <td><?php echo $item->bundle_id; ?></td>
+      <td><a href='<?php echo htmlspecialchars($name_url, ENT_QUOTES, 'UTF-8'); ?>'><?php echo htmlspecialchars($item->app_name, ENT_QUOTES, 'UTF-8'); ?></a></td>
+      <td><?php echo htmlspecialchars(str_replace(array('quit','launch','activate'), array('Quit','Launch','Activation'), $item->event), ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($item->last_time, ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($item->number_times, ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($item->app_version, ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($item->app_path, ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($item->bundle_id, ENT_QUOTES, 'UTF-8'); ?></td>
     </tr>
   <?php endforeach; ?>  </tbody>
 </table>
